@@ -1,6 +1,13 @@
 """Bind operations for the CLI and HTTP entry points."""
 
-from . import ranger_notices, desk_visibility, detour_network, route_answers, ranger_handoff
+from . import (
+    ranger_notices,
+    desk_visibility,
+    detour_network,
+    route_answers,
+    ranger_handoff,
+    ranger_repairs,
+)
 
 
 def configure(db):
@@ -8,6 +15,7 @@ def configure(db):
     desk_visibility.configure(db)
     route_answers.configure(db)
     ranger_handoff.configure(db)
+    ranger_repairs.configure(db)
 
 
 ACTIONS = {
@@ -33,7 +41,17 @@ ACTIONS = {
     "cancel-delivery": ranger_handoff.cancel,
     "delivery-history": ranger_handoff.history,
     "reconcile-deliveries": ranger_handoff.reconcile,
+    "open-repair-shift": ranger_repairs.open_shift,
+    "review-repair-plan": ranger_repairs.review_plan,
+    "claim-repair-job": ranger_repairs.claim_job,
+    "complete-repair-job": ranger_repairs.complete_job,
+    "repair-shift-status": ranger_repairs.shift_status,
 }
 
 # Permission checks and publication invalidation always use live state.
-REPLAY_ACTIONS = {"publish-source", "withdraw-source", "grant-desk", "block-desk"}
+# Completion receipts are the one repair action safe to replay: a retried
+# receipt must not withdraw a second notice or reserve effort twice.
+REPLAY_ACTIONS = {
+    "publish-source", "withdraw-source", "grant-desk", "block-desk",
+    "complete-repair-job",
+}

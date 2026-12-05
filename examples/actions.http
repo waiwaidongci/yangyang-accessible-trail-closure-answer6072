@@ -22,3 +22,62 @@ Content-Type: application/json
     "commercial"
   ]
 }
+
+###
+
+POST {{base}}/v1/actions/open-repair-shift
+Content-Type: application/json
+
+{
+  "shift": "shift-1",
+  "budget": 10,
+  "at": 1000,
+  "questions": [
+    {
+      "ticket": "q1",
+      "start": "gate",
+      "end": "pond",
+      "profile": "wheelchair",
+      "maximum": 2000
+    }
+  ]
+}
+
+###
+
+POST {{base}}/v1/actions/review-repair-plan
+Content-Type: application/json
+
+{
+  "shift": "shift-1",
+  "at": 1000,
+  "closures": [
+    {
+      "closure": "c-hill",
+      "hours": 3
+    }
+  ]
+}
+
+###
+
+POST {{base}}/v1/actions/claim-repair-job
+Content-Type: application/json
+
+{
+  "shift": "shift-1",
+  "closure": "c-hill",
+  "at": 1000
+}
+
+###
+
+POST {{base}}/v1/actions/complete-repair-job
+Content-Type: application/json
+Idempotency-Key: receipt-shift-1-c-hill
+
+{
+  "shift": "shift-1",
+  "closure": "c-hill",
+  "at": 1010
+}
