@@ -1,0 +1,105 @@
+{
+  "desk": {
+    "desk": "operator",
+    "revision": 1,
+    "allow": [
+      "field",
+      "commercial"
+    ],
+    "deny": [
+      "commercial"
+    ]
+  },
+  "query": {
+    "start": "gate",
+    "end": "pond",
+    "profile": "wheelchair",
+    "maximum": 800
+  },
+  "source": {
+    "source": "record-1",
+    "version": 1,
+    "caption": "Shore culvert accessibility survey",
+    "effective": 0,
+    "expires": 750000,
+    "audience": "field",
+    "details": {
+      "kind": "segment",
+      "segment": "shore",
+      "start": "gate",
+      "end": "pond",
+      "meters": 600,
+      "grade": 6,
+      "width": 110,
+      "surface": "paved"
+    }
+  },
+  "after": {
+    "status": "unverified",
+    "meters": null
+  },
+  "result": {
+    "status": "complete",
+    "meters": 600,
+    "segments": [
+      "shore"
+    ]
+  },
+  "dirty": {
+    "meters": 0
+  },
+  "amend": {
+    "surface": "loose"
+  },
+  "sources": [
+    {
+      "source": "record-1",
+      "version": 1,
+      "caption": "Shore culvert accessibility survey",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "kind": "segment",
+        "segment": "shore",
+        "start": "gate",
+        "end": "pond",
+        "meters": 600,
+        "grade": 6,
+        "width": 110,
+        "surface": "paved"
+      }
+    },
+    {
+      "source": "record-2",
+      "version": 1,
+      "caption": "Hill shortcut accessibility survey",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "kind": "segment",
+        "segment": "hill",
+        "start": "gate",
+        "end": "pond",
+        "meters": 400,
+        "grade": 15,
+        "width": 110,
+        "surface": "packed"
+      }
+    }
+  ],
+  "canary_query": {
+    "profile": "walker"
+  },
+  "canary_result": {
+    "status": "complete",
+    "meters": 400,
+    "segments": [
+      "hill"
+    ]
+  },
+  "query_action": "route-around-closures",
+  "answer_action": "create-route-answer",
+  "channel": "trailhead-answer"
+}

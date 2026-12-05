@@ -1,0 +1,376 @@
+[
+  {
+    "action": "grant-desk",
+    "data": {
+      "desk": "operator",
+      "revision": 1,
+      "allow": [
+        "field",
+        "commercial"
+      ],
+      "deny": [
+        "commercial"
+      ]
+    },
+    "expect": {
+      "desk": "operator",
+      "revision": 1
+    }
+  },
+  {
+    "action": "desk-access",
+    "data": {
+      "desk": "operator",
+      "at": 600000
+    },
+    "expect": {
+      "audiences": [
+        "field"
+      ]
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "record-1",
+      "version": 1,
+      "caption": "Shore culvert accessibility survey",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "kind": "segment",
+        "segment": "shore",
+        "start": "gate",
+        "end": "pond",
+        "meters": 600,
+        "grade": 6,
+        "width": 110,
+        "surface": "paved"
+      }
+    },
+    "expect": {
+      "version": 1,
+      "enabled": true,
+      "source": "record-1"
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "record-2",
+      "version": 1,
+      "caption": "Hill shortcut accessibility survey",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "kind": "segment",
+        "segment": "hill",
+        "start": "gate",
+        "end": "pond",
+        "meters": 400,
+        "grade": 15,
+        "width": 110,
+        "surface": "packed"
+      }
+    },
+    "expect": {
+      "version": 1,
+      "enabled": true,
+      "source": "record-2"
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "malformed",
+      "version": 1,
+      "caption": "Shore culvert accessibility survey",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "kind": "segment",
+        "segment": "shore",
+        "start": "gate",
+        "end": "pond",
+        "meters": 0,
+        "grade": 6,
+        "width": 110,
+        "surface": "paved"
+      }
+    },
+    "error": 422
+  },
+  {
+    "action": "route-around-closures",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "start": "gate",
+        "end": "pond",
+        "profile": "wheelchair",
+        "maximum": 800
+      }
+    },
+    "expect": {
+      "policy_revision": 1,
+      "source_generation": 2
+    }
+  },
+  {
+    "action": "create-route-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "start": "gate",
+        "end": "pond",
+        "profile": "wheelchair",
+        "maximum": 800
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "version": 1,
+      "answer": "first-shift"
+    }
+  },
+  {
+    "action": "read-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "start": "gate",
+        "end": "pond",
+        "profile": "wheelchair",
+        "maximum": 800
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "version": 1,
+      "evidence_at": 600000
+    }
+  },
+  {
+    "action": "queue-delivery",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "start": "gate",
+        "end": "pond",
+        "profile": "wheelchair",
+        "maximum": 800
+      },
+      "version": 1,
+      "answer": "first-shift",
+      "delivery": "filing-004",
+      "channel": "trailhead-answer"
+    },
+    "expect": {
+      "state": "pending",
+      "channel": "trailhead-answer"
+    }
+  },
+  {
+    "action": "preview-delivery",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "start": "gate",
+        "end": "pond",
+        "profile": "wheelchair",
+        "maximum": 800
+      },
+      "version": 1,
+      "answer": "first-shift",
+      "delivery": "filing-004",
+      "channel": "trailhead-answer"
+    },
+    "expect": {
+      "status": "complete",
+      "answer_version": 1
+    }
+  },
+  {
+    "action": "explain-route-around-closures",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "start": "gate",
+        "end": "pond",
+        "profile": "walker",
+        "maximum": 800
+      }
+    },
+    "expect": {
+      "decision": "complete"
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "record-1",
+      "version": 2,
+      "caption": "Shore culvert accessibility survey",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "kind": "segment",
+        "segment": "shore",
+        "start": "gate",
+        "end": "pond",
+        "meters": 600,
+        "grade": 6,
+        "width": 110,
+        "surface": "loose"
+      }
+    },
+    "expect": {
+      "version": 2,
+      "source": "record-1"
+    }
+  },
+  {
+    "action": "explain-route-around-closures",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "start": "gate",
+        "end": "pond",
+        "profile": "wheelchair",
+        "maximum": 800
+      }
+    },
+    "expect": {
+      "decision": "unverified"
+    }
+  },
+  {
+    "action": "read-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "start": "gate",
+        "end": "pond",
+        "profile": "wheelchair",
+        "maximum": 800
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "error": 410
+  },
+  {
+    "action": "reconcile-deliveries",
+    "data": {
+      "desk": "operator",
+      "at": 600000
+    },
+    "expect": {
+      "eligible": [],
+      "invalidated": [
+        {
+          "delivery": "filing-004",
+          "reason": "answer_stale"
+        }
+      ]
+    }
+  },
+  {
+    "action": "cancel-delivery",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "start": "gate",
+        "end": "pond",
+        "profile": "wheelchair",
+        "maximum": 800
+      },
+      "version": 1,
+      "answer": "first-shift",
+      "delivery": "filing-004",
+      "channel": "trailhead-answer"
+    },
+    "expect": {
+      "state": "canceled"
+    }
+  },
+  {
+    "action": "create-route-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "start": "gate",
+        "end": "pond",
+        "profile": "wheelchair",
+        "maximum": 800
+      },
+      "version": 2,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "version": 2
+    }
+  },
+  {
+    "action": "answer-diff",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "start": "gate",
+        "end": "pond",
+        "profile": "wheelchair",
+        "maximum": 800
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "changed": []
+    }
+  },
+  {
+    "action": "block-desk",
+    "data": {
+      "desk": "operator",
+      "revision": 1,
+      "at": 600000,
+      "reason": "shift ended"
+    },
+    "expect": {
+      "blocked": true
+    }
+  },
+  {
+    "action": "read-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "start": "gate",
+        "end": "pond",
+        "profile": "wheelchair",
+        "maximum": 800
+      },
+      "version": 2,
+      "answer": "first-shift"
+    },
+    "error": 403
+  }
+]
